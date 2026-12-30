@@ -112,13 +112,12 @@ select {
     padding-right: var(--pad);
 }
 
-/* Header: floating pill */
+/* Header: full-width top bar */
 
 .site-header {
     position: sticky;
-    top: 12px;
+    top: 0;
     z-index: 50;
-    padding: 0 var(--pad);
 }
 
 .header-inner {
@@ -126,14 +125,12 @@ select {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 9px 10px 9px 22px;
-    background: rgba(255, 255, 255, 0.84);
-    border: 1px solid rgba(16, 18, 16, 0.08);
-    border-radius: var(--pill);
+    width: 100%;
+    padding: 10px var(--pad);
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(16, 18, 16, 0.08);
     backdrop-filter: blur(16px);
-    box-shadow: 0 8px 30px rgba(16, 18, 16, 0.07);
+    box-shadow: 0 4px 20px rgba(16, 18, 16, 0.05);
 }
 
 .logo {
@@ -357,7 +354,7 @@ select {
     position: relative;
     display: flex;
     flex-direction: column;
-    margin: 8px clamp(10px, 2vw, 24px) 0;
+    margin: 50px clamp(10px, 2vw, 24px) 0;
     min-height: clamp(640px, 86vh, 840px);
     border-radius: var(--radius-xl);
     overflow: hidden;
@@ -1867,7 +1864,7 @@ select {
 
     .header-inner {
         position: relative;
-        padding-left: 16px;
+        padding: 10px 16px;
     }
 
     .mobile-menu.is-open {
@@ -1876,8 +1873,8 @@ select {
         gap: 12px;
         position: absolute;
         top: calc(100% + 10px);
-        left: 0;
-        right: 0;
+        left: 12px;
+        right: 12px;
         z-index: 60;
         max-height: calc(100vh - 96px);
         overflow-y: auto;
@@ -1930,14 +1927,9 @@ select {
         scroll-padding-top: 78px;
     }
 
-    .site-header {
-        top: 8px;
-        padding: 0 10px;
-    }
-
     .header-inner {
         gap: 10px;
-        padding: 8px 8px 8px 14px;
+        padding: 8px 14px;
     }
 
     .logo-mark {
@@ -1959,7 +1951,7 @@ select {
     }
 
     .hero {
-        margin: 8px 10px 0;
+        margin: 50px 10px 0;
         min-height: 680px;
         border-radius: var(--radius-lg);
     }
