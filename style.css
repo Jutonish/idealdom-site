@@ -2090,6 +2090,1112 @@ select {
     }
 }
 
+/* =========================================================
+   Slide deck mode (enabled by script.js: html.deck)
+   ========================================================= */
+
+.deck-nav {
+    display: none;
+}
+
+html.deck,
+html.deck body {
+    height: 100%;
+    overflow: hidden;
+}
+
+html.deck body {
+    overscroll-behavior: none;
+}
+
+html.deck .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 70;
+}
+
+html.deck .container {
+    padding-left: calc(var(--pad) + 22px);
+    padding-right: calc(var(--pad) + 22px);
+}
+
+html.deck #top > section,
+html.deck footer#contact.site-footer {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 100%, 0);
+    transition:
+        transform 0.72s cubic-bezier(0.77, 0, 0.18, 1),
+        opacity 0.5s ease,
+        visibility 0s linear 0.72s;
+}
+
+html.deck #top > section::-webkit-scrollbar,
+html.deck footer#contact.site-footer::-webkit-scrollbar {
+    display: none;
+}
+
+html.deck #top > section.is-before,
+html.deck footer#contact.site-footer.is-before {
+    transform: translate3d(0, -100%, 0);
+}
+
+html.deck #top > section.is-active,
+html.deck footer#contact.site-footer.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    transition:
+        transform 0.72s cubic-bezier(0.77, 0, 0.18, 1),
+        opacity 0.5s ease,
+        visibility 0s linear 0s;
+    z-index: 2;
+}
+
+/* Content is centered vertically when it fits and scrolls cleanly when it does not */
+html.deck #top > section:not(.hero) {
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--header-h, 56px) + clamp(10px, 2vh, 20px));
+    padding-bottom: clamp(54px, 7.5vh, 68px);
+}
+
+html.deck #top > section:not(.hero) > .container {
+    margin-top: auto;
+    margin-bottom: auto;
+    width: 100%;
+}
+
+/* Hero */
+html.deck .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-top: calc(var(--header-h, 56px) + clamp(12px, 3vh, 28px));
+    padding-bottom: 0;
+}
+
+html.deck .hero-inner {
+    flex: 1 0 auto;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: clamp(8px, 2vh, 20px);
+    align-items: center;
+}
+
+html.deck .hero-strip {
+    margin-top: auto;
+    padding-bottom: clamp(58px, 7.5vh, 74px);
+}
+
+html.deck .hero-strip .directions {
+    padding-bottom: 0;
+}
+
+html.deck .hero h1 {
+    font-size: clamp(3rem, min(8.6vw, 15vh), 7.6rem);
+}
+
+/* Shared compact rhythm */
+html.deck .kicker {
+    margin-bottom: clamp(8px, 1.4vh, 14px);
+}
+
+html.deck .split-head {
+    gap: clamp(16px, 4vw, 64px);
+    margin-bottom: clamp(16px, 2.6vh, 28px);
+}
+
+html.deck .split-head h2 {
+    font-size: clamp(1.95rem, min(4.3vw, 6.2vh), 3.9rem);
+}
+
+html.deck .section-intro p {
+    font-size: clamp(0.86rem, min(1.1vw, 1.55vh), 1rem);
+    line-height: 1.5;
+}
+
+/* Ecosystem */
+html.deck .ecosystem-grid {
+    gap: clamp(10px, 1.6vh, 16px);
+}
+
+html.deck .eco-card {
+    min-height: 0;
+    padding: clamp(16px, 2.4vh, 24px) clamp(18px, 1.8vw, 26px);
+    gap: 6px;
+}
+
+html.deck .eco-card h3 {
+    font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+}
+
+html.deck .eco-card p {
+    font-size: clamp(0.8rem, 1vw, 0.88rem);
+}
+
+html.deck .eco-tag {
+    top: clamp(14px, 2vh, 20px);
+    right: clamp(14px, 1.6vw, 20px);
+}
+
+html.deck .audience {
+    margin-top: clamp(12px, 2vh, 20px);
+    padding: 8px 16px;
+    font-size: 0.8rem;
+}
+
+/* Problem */
+html.deck .problem-grid {
+    gap: clamp(10px, 1.6vh, 16px);
+}
+
+html.deck .problem-card {
+    padding: clamp(18px, 2.6vh, 26px);
+    gap: 8px;
+}
+
+html.deck .problem-card h3 {
+    font-size: clamp(1.08rem, 1.5vw, 1.22rem);
+}
+
+html.deck .problem-card p {
+    font-size: clamp(0.82rem, 1vw, 0.88rem);
+}
+
+html.deck .problem-num {
+    width: 36px;
+    height: 36px;
+}
+
+html.deck .problem-roles {
+    margin-top: clamp(12px, 2vh, 20px);
+}
+
+/* System */
+html.deck .system-layout {
+    gap: clamp(12px, 1.6vw, 18px);
+}
+
+html.deck .benefits {
+    gap: clamp(8px, 1.4vh, 12px);
+}
+
+html.deck .benefit {
+    padding: clamp(14px, 2.2vh, 22px) clamp(18px, 1.6vw, 24px);
+}
+
+html.deck .benefit h3 {
+    font-size: clamp(1rem, 1.4vw, 1.08rem);
+}
+
+html.deck .benefit p {
+    font-size: clamp(0.8rem, 1vw, 0.86rem);
+}
+
+html.deck .diagram-card {
+    padding: clamp(16px, 2.4vh, 24px) clamp(18px, 1.8vw, 24px);
+}
+
+html.deck .card-top {
+    margin-bottom: clamp(10px, 1.6vh, 16px);
+}
+
+html.deck .layers {
+    gap: clamp(6px, 1vh, 9px);
+    margin-bottom: clamp(12px, 1.8vh, 18px);
+}
+
+html.deck .layer {
+    height: clamp(28px, 4.2vh, 40px);
+}
+
+html.deck .layers-legend {
+    gap: clamp(8px, 1.3vh, 12px) 16px;
+}
+
+html.deck .layers-legend strong {
+    font-size: 0.82rem;
+}
+
+html.deck .layers-legend p {
+    font-size: 0.74rem;
+}
+
+html.deck .diagram-foot {
+    margin-top: clamp(12px, 1.8vh, 18px);
+    padding-top: clamp(10px, 1.4vh, 14px);
+    font-size: 0.76rem;
+}
+
+/* Construction */
+html.deck .details-grid {
+    gap: clamp(10px, 1.6vh, 16px);
+}
+
+html.deck .detail-card {
+    min-height: 0;
+    padding: clamp(18px, 2.8vh, 26px);
+    gap: 10px;
+}
+
+html.deck .detail-card h3 {
+    font-size: clamp(1.08rem, 1.5vw, 1.22rem);
+}
+
+html.deck .detail-card p {
+    font-size: clamp(0.82rem, 1vw, 0.88rem);
+}
+
+/* Acoustics */
+html.deck .acoustic-grid {
+    gap: clamp(10px, 1.6vh, 16px);
+}
+
+html.deck .acoustic-card {
+    padding: clamp(18px, 2.8vh, 28px);
+    gap: clamp(10px, 1.8vh, 16px);
+}
+
+html.deck .acoustic-card h3 {
+    font-size: clamp(1.3rem, min(2.4vw, 3.6vh), 2rem);
+}
+
+html.deck .acoustic-metrics {
+    gap: clamp(8px, 1.4vw, 14px);
+}
+
+html.deck .metric {
+    padding: clamp(12px, 1.8vh, 18px);
+}
+
+html.deck .metric strong {
+    font-size: clamp(1.5rem, min(2.8vw, 4.2vh), 2.3rem);
+}
+
+html.deck .acoustic-foot {
+    font-size: clamp(0.8rem, 1vw, 0.88rem);
+}
+
+/* Panels / catalog */
+html.deck .panel-stats {
+    gap: clamp(10px, 1.4vw, 16px);
+    margin-bottom: clamp(10px, 1.6vh, 16px);
+}
+
+html.deck .panel-stat {
+    padding: clamp(10px, 1.6vh, 18px) clamp(16px, 1.8vw, 24px);
+}
+
+html.deck .panel-stat strong {
+    font-size: clamp(1.9rem, min(3.8vw, 5.2vh), 3rem);
+}
+
+html.deck .panel-stat span {
+    font-size: 0.78rem;
+}
+
+html.deck .panel-props {
+    gap: 8px;
+    margin-bottom: clamp(10px, 1.6vh, 16px);
+}
+
+html.deck .panel-props li {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+}
+
+html.deck .catalog-top {
+    margin-bottom: clamp(8px, 1.4vh, 14px);
+    gap: 8px 16px;
+}
+
+html.deck .catalog-filter {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+}
+
+html.deck .catalog-arrow {
+    width: 38px;
+    height: 38px;
+}
+
+html.deck .catalog-track {
+    grid-auto-columns: clamp(170px, 17vw, 220px);
+    gap: 12px;
+    margin: 0 -4px;
+    padding: 4px 4px 10px;
+}
+
+html.deck .panel-media {
+    border-radius: 16px;
+}
+
+html.deck .panel-code {
+    font-size: 0.92rem;
+}
+
+html.deck .panel-line {
+    font-size: 0.78rem;
+}
+
+html.deck .panel-meta {
+    font-size: 0.72rem;
+}
+
+html.deck .catalog-hint {
+    margin-top: 6px;
+    font-size: 0.74rem;
+}
+
+/* Projects */
+html.deck .projects-grid {
+    gap: clamp(8px, 1.4vh, 12px) clamp(10px, 1.4vw, 16px);
+}
+
+html.deck .project-media {
+    aspect-ratio: auto;
+    height: clamp(64px, 10.5vh, 96px);
+}
+
+html.deck .project-tag {
+    top: 8px;
+    left: 8px;
+    padding: 4px 9px;
+    font-size: 0.64rem;
+}
+
+html.deck .project-info {
+    padding: clamp(8px, 1.3vh, 12px) clamp(12px, 1.3vw, 16px) clamp(10px, 1.5vh, 14px);
+    gap: 4px;
+}
+
+html.deck .project-info h3 {
+    font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+}
+
+html.deck .project-info p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: clamp(0.72rem, 0.9vw, 0.78rem);
+    line-height: 1.38;
+}
+
+html.deck .project-specs {
+    gap: 6px;
+    margin-top: 6px;
+    padding-top: 8px;
+}
+
+html.deck .project-specs dt {
+    font-size: 0.58rem;
+}
+
+html.deck .project-specs dd {
+    font-size: 0.72rem;
+}
+
+html.deck .projects-note {
+    margin-top: clamp(8px, 1.4vh, 14px);
+    font-size: 0.74rem;
+}
+
+/* Speed */
+html.deck .speed-layout {
+    gap: clamp(10px, 1.6vw, 18px);
+}
+
+html.deck .speed-big {
+    padding: clamp(20px, 3vh, 30px);
+}
+
+html.deck .speed-big .x5 {
+    font-size: clamp(3.8rem, min(9vw, 18vh), 7rem);
+}
+
+html.deck .compare {
+    gap: clamp(10px, 1.4vw, 14px);
+}
+
+html.deck .compare-col {
+    gap: 10px;
+    padding: clamp(16px, 2.6vh, 24px) clamp(16px, 1.8vw, 24px);
+}
+
+html.deck .compare-col h3 {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
+
+html.deck .compare-col ol {
+    gap: 6px;
+}
+
+html.deck .compare-col li {
+    padding: clamp(8px, 1.2vh, 12px) 12px;
+    font-size: clamp(0.76rem, 0.95vw, 0.84rem);
+}
+
+html.deck .compare-note {
+    font-size: 0.76rem;
+}
+
+html.deck .speed-foot {
+    margin-top: clamp(12px, 2vh, 20px);
+    font-size: 0.8rem;
+}
+
+/* Quality */
+html.deck .quality-grid {
+    gap: clamp(10px, 1.6vh, 16px);
+    margin-bottom: clamp(12px, 2vh, 20px);
+}
+
+html.deck .quality-card {
+    gap: 8px;
+    padding: clamp(16px, 2.4vh, 24px) clamp(16px, 1.8vw, 24px);
+}
+
+html.deck .quality-badge {
+    width: 44px;
+    height: 44px;
+    font-size: 0.7rem;
+}
+
+html.deck .quality-card h3 {
+    font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+}
+
+html.deck .quality-card p {
+    font-size: clamp(0.8rem, 1vw, 0.86rem);
+}
+
+html.deck .checklist {
+    gap: 8px;
+}
+
+html.deck .checklist li {
+    padding: 7px 13px;
+    font-size: 0.8rem;
+}
+
+/* Calculator & start */
+html.deck .steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(6px, 1vh, 10px);
+}
+
+html.deck .start-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(10px, 1.6vh, 16px);
+    margin-bottom: clamp(8px, 1.4vh, 14px);
+}
+
+html.deck .step {
+    gap: 10px;
+    padding: clamp(9px, 1.4vh, 14px) clamp(10px, 1.2vw, 14px);
+    border-radius: 18px;
+}
+
+html.deck .step-num {
+    width: 28px;
+    height: 28px;
+    font-size: 0.68rem;
+}
+
+html.deck .step h3 {
+    font-size: clamp(0.86rem, 1.1vw, 0.98rem);
+}
+
+html.deck .step p {
+    margin-top: 2px;
+    font-size: clamp(0.7rem, 0.85vw, 0.78rem);
+    line-height: 1.35;
+}
+
+html.deck .qr-card {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    column-gap: 14px;
+    row-gap: 3px;
+    align-items: center;
+    align-self: stretch;
+    padding: clamp(12px, 1.8vh, 18px) clamp(14px, 1.4vw, 20px);
+}
+
+html.deck .qr-card .kicker {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 0.62rem;
+}
+
+html.deck .qr-card h3 {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: clamp(1.02rem, 1.4vw, 1.25rem);
+    line-height: 1.15;
+}
+
+html.deck .qr-card img {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    width: 96px;
+    height: 96px;
+    padding: 7px;
+    border-radius: 16px;
+}
+
+html.deck .qr-card .qr-tags {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+html.deck .qr-card .qr-note {
+    grid-column: 2;
+    grid-row: 4;
+    margin-top: 0;
+    font-size: 0.64rem;
+    line-height: 1.3;
+}
+
+html.deck .calc-card {
+    gap: clamp(16px, 2vw, 28px);
+    padding: clamp(14px, 2vh, 20px) clamp(16px, 2vw, 24px);
+    border-radius: 24px;
+}
+
+html.deck .calc-copy h3 {
+    margin-bottom: 6px;
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+}
+
+html.deck .calc-copy p {
+    font-size: clamp(0.76rem, 0.95vw, 0.86rem);
+    line-height: 1.45;
+}
+
+html.deck .calc-form {
+    gap: 8px 10px;
+}
+
+html.deck .calc-form label {
+    gap: 4px;
+    font-size: 0.7rem;
+}
+
+html.deck .calc-form input,
+html.deck .calc-form select {
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+}
+
+html.deck .calc-form .btn {
+    padding: 11px 18px;
+    font-size: 0.82rem;
+}
+
+html.deck .calc-result {
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+html.deck .calc-result small {
+    margin-top: 5px;
+    font-size: 0.72rem;
+}
+
+/* Footer slide */
+html.deck footer#contact.site-footer {
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--header-h, 56px) + clamp(16px, 3vh, 28px));
+    padding-bottom: clamp(58px, 8vh, 76px);
+}
+
+html.deck .site-footer .footer-inner {
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: auto;
+    padding-left: calc(var(--pad) + 22px);
+    padding-right: calc(var(--pad) + 22px);
+}
+
+html.deck .site-footer .footer-brand .logo-mark {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+html.deck .site-footer .footer-brand p {
+    font-size: clamp(0.9rem, 1.2vw, 1.02rem);
+}
+
+/* Deck navigation */
+html.deck .deck-nav {
+    position: fixed;
+    top: 50%;
+    right: clamp(10px, 1.6vw, 20px);
+    z-index: 80;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 7px;
+    border-radius: var(--pill);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 12px 32px rgba(16, 18, 16, 0.14);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition: opacity 0.25s ease;
+}
+
+body.menu-open .deck-nav {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.deck-dots {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.deck-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.deck-dot::before {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--pill);
+    background: rgba(16, 18, 16, 0.3);
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.deck-dot:hover::before,
+.deck-dot:focus-visible::before {
+    background: var(--ink);
+}
+
+.deck-dot.is-active::before {
+    width: 18px;
+    background: var(--ink);
+}
+
+.deck-dot:focus-visible {
+    outline-offset: 1px;
+}
+
+.deck-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.deck-counter {
+    color: var(--muted);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.deck-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--lime);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.deck-btn:hover:not(:disabled) {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+.deck-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.deck-btn:focus-visible,
+.deck-dot:focus-visible {
+    outline-color: var(--ink);
+}
+
+/* Deck: medium screens */
+@media (max-width: 1080px) {
+    html.deck .start-layout {
+        grid-template-columns: 1fr;
+    }
+
+    html.deck .catalog-track {
+        grid-auto-columns: clamp(190px, 31%, 280px);
+        gap: 14px;
+    }
+}
+
+/* Deck: burger / mobile navigation */
+@media (max-width: 860px) {
+    html.deck .container {
+        padding-left: var(--pad);
+        padding-right: var(--pad);
+    }
+
+    html.deck #top > section:not(.hero) {
+        padding-top: calc(var(--header-h, 60px) + 14px);
+        padding-bottom: 64px;
+    }
+
+    html.deck .hero {
+        padding-top: calc(var(--header-h, 60px) + 8px);
+    }
+
+    html.deck .hero-strip {
+        padding-bottom: 62px;
+    }
+
+    html.deck .split-head {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    html.deck .split-head h2 {
+        font-size: clamp(1.9rem, 7.4vw, 2.9rem);
+    }
+
+    html.deck .section-intro p {
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+
+    html.deck .site-footer .footer-inner {
+        padding-left: var(--pad);
+        padding-right: var(--pad);
+    }
+
+    html.deck .deck-nav {
+        top: auto;
+        right: 12px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        transform: none;
+        flex-direction: row;
+        padding: 6px 8px 6px 14px;
+        border-radius: var(--pill);
+    }
+
+    html.deck .deck-dots {
+        display: none;
+    }
+
+    html.deck .deck-controls {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    html.deck .deck-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Deck: phones */
+@media (max-width: 640px) {
+    html.deck #top > section:not(.hero) {
+        padding-bottom: 66px;
+    }
+
+    html.deck .hero-strip {
+        padding-bottom: 64px;
+    }
+
+    html.deck .steps {
+        grid-template-columns: 1fr;
+    }
+
+    html.deck .qr-card {
+        grid-template-columns: 84px 1fr;
+        column-gap: 12px;
+        padding: 16px;
+    }
+
+    html.deck .qr-card img {
+        width: 84px;
+        height: 84px;
+    }
+
+    html.deck .project-media {
+        height: clamp(120px, 20vh, 170px);
+    }
+
+    html.deck .project-info p {
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+    }
+
+    html.deck .catalog-track {
+        grid-auto-columns: clamp(190px, 64%, 250px);
+        gap: 12px;
+        margin: 0 -14px;
+        padding: 4px 14px 12px;
+    }
+
+    html.deck .panel-media {
+        border-radius: 16px;
+    }
+
+    html.deck .projects-grid {
+        gap: 14px;
+    }
+}
+
+/* Deck: compact phone slides — every block fits one screen */
+@media (max-width: 640px) {
+    html.deck #top > section:not(.hero) {
+        padding-top: calc(var(--header-h, 60px) + 8px);
+        padding-bottom: 50px;
+    }
+
+    html.deck .split-head {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    html.deck .kicker {
+        margin-bottom: 6px;
+        font-size: .64rem;
+    }
+
+    html.deck .split-head h2 {
+        font-size: 1.55rem;
+    }
+
+    html.deck .section-intro p {
+        font-size: .82rem;
+        line-height: 1.42;
+    }
+
+    html.deck .ecosystem-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    html.deck .eco-card {
+        padding: 10px 12px;
+        gap: 3px;
+        border-radius: 18px;
+    }
+
+    html.deck .eco-num { font-size: .62rem; }
+    html.deck .eco-card h3 { font-size: .9rem; }
+    html.deck .eco-card p { font-size: .72rem; line-height: 1.35; }
+    html.deck .eco-tag { top: 9px; right: 9px; padding: 3px 7px; font-size: .52rem; }
+    html.deck .audience { margin-top: 10px; padding: 6px 12px; font-size: .7rem; }
+
+    html.deck .problem-grid { gap: 8px; }
+
+    html.deck .problem-card {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        column-gap: 10px;
+        row-gap: 1px;
+        align-items: center;
+        padding: 9px 12px;
+        border-radius: 18px;
+    }
+
+    html.deck .problem-num { grid-row: 1 / span 2; width: 30px; height: 30px; font-size: .64rem; }
+    html.deck .problem-card h3 { grid-column: 2; font-size: .92rem; }
+    html.deck .problem-card p { grid-column: 2; font-size: .76rem; line-height: 1.35; }
+    html.deck .problem-roles { margin-top: 10px; gap: 6px; }
+    html.deck .problem-roles span { padding: 6px 10px; font-size: .7rem; }
+
+    html.deck .system-layout { gap: 8px; }
+
+    html.deck .benefits {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    html.deck .benefit { padding: 8px 9px; border-radius: 14px; }
+    html.deck .benefit h3 { font-size: .78rem; line-height: 1.2; }
+    html.deck .benefit p { font-size: .66rem; line-height: 1.3; margin-top: 2px; }
+    html.deck .diagram-card { padding: 12px 14px; border-radius: 20px; }
+    html.deck .card-top { margin-bottom: 8px; font-size: .62rem; }
+    html.deck .layers { gap: 5px; margin-bottom: 10px; }
+    html.deck .layer { height: 24px; border-radius: 9px; }
+    html.deck .layers-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+    html.deck .layers-legend strong { font-size: .76rem; }
+    html.deck .layers-legend p { font-size: .68rem; line-height: 1.3; }
+    html.deck .diagram-foot { margin-top: 8px; padding-top: 8px; font-size: .68rem; }
+
+    html.deck .details-grid { gap: 8px; }
+    html.deck .detail-card { padding: 12px 14px; gap: 5px; border-radius: 18px; }
+    html.deck .detail-num { font-size: .62rem; }
+    html.deck .detail-card h3 { font-size: .95rem; }
+    html.deck .detail-card p { font-size: .78rem; line-height: 1.4; }
+    html.deck .detail-chip { padding: 5px 10px; font-size: .68rem; }
+
+    html.deck .acoustic-grid { gap: 8px; }
+    html.deck .acoustic-card { padding: 12px 14px; gap: 8px; border-radius: 18px; }
+    html.deck .acoustic-label { font-size: .68rem; }
+    html.deck .acoustic-card h3 { font-size: 1.05rem; }
+    html.deck .acoustic-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    html.deck .metric { padding: 8px 10px; border-radius: 14px; }
+    html.deck .metric strong { font-size: 1.2rem; }
+    html.deck .metric.small strong { font-size: .82rem; }
+    html.deck .metric span { font-size: .66rem; }
+    html.deck .acoustic-foot { font-size: .72rem; }
+
+    html.deck .panel-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    html.deck .panel-stat { padding: 8px 10px; border-radius: 16px; }
+    html.deck .panel-stat strong { font-size: 1.3rem; }
+    html.deck .panel-stat span { font-size: .64rem; line-height: 1.25; }
+    html.deck .panel-props { gap: 4px; margin-bottom: 8px; }
+    html.deck .panel-props li { padding: 4px 9px; font-size: .66rem; }
+    html.deck .catalog-top { gap: 6px; margin-bottom: 6px; }
+    html.deck .catalog-filter { padding: 6px 10px; font-size: .68rem; }
+    html.deck .catalog-arrow { width: 32px; height: 32px; font-size: .82rem; }
+    html.deck .catalog-counter { font-size: .68rem; }
+    html.deck .catalog-track { grid-auto-columns: clamp(140px, 46vw, 180px); gap: 10px; }
+    html.deck .panel-media { border-radius: 12px; }
+    html.deck .panel-code { font-size: .8rem; }
+    html.deck .panel-line { font-size: .68rem; }
+    html.deck .panel-meta { font-size: .62rem; }
+    html.deck .catalog-hint { margin-top: 4px; font-size: .66rem; }
+
+    html.deck .projects-grid {
+        grid-auto-flow: column;
+        grid-auto-columns: 78%;
+        grid-template-columns: none;
+        gap: 10px;
+        margin: 0 -14px;
+        padding: 2px 14px 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    html.deck .projects-grid::-webkit-scrollbar { display: none; }
+    html.deck .project-card { scroll-snap-align: start; border-radius: 20px; }
+    html.deck .project-media { height: 124px; }
+    html.deck .project-tag { top: 8px; left: 8px; padding: 3px 8px; font-size: .58rem; }
+    html.deck .project-info { padding: 9px 12px 10px; gap: 3px; }
+    html.deck .project-info h3 { font-size: .92rem; }
+    html.deck .project-info p { font-size: .7rem; line-height: 1.32; }
+    html.deck .project-specs { gap: 4px; margin-top: 4px; padding-top: 6px; }
+    html.deck .project-specs dt { font-size: .52rem; }
+    html.deck .project-specs dd { font-size: .66rem; }
+    html.deck .projects-note { margin-top: 8px; font-size: .66rem; }
+
+    html.deck .speed-layout { gap: 8px; }
+    html.deck .speed-big { padding: 10px 14px; border-radius: 18px; flex-direction: row; align-items: center; gap: 12px; }
+    html.deck .speed-big .x5 { font-size: 2.8rem; }
+    html.deck .speed-big p { font-size: .72rem; line-height: 1.35; }
+    html.deck .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    html.deck .compare-col { gap: 6px; padding: 10px 10px 12px; border-radius: 18px; }
+    html.deck .compare-col h3 { font-size: .82rem; }
+    html.deck .compare-col ol { gap: 4px; }
+    html.deck .compare-col li { padding: 6px 7px; font-size: .68rem; gap: 5px; border-radius: 10px; }
+    html.deck .compare-col li span { font-size: .56rem; }
+    html.deck .compare-note { font-size: .64rem; line-height: 1.3; }
+    html.deck .speed-foot { margin-top: 8px; font-size: .7rem; }
+
+    html.deck .quality-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    html.deck .quality-card { padding: 10px 10px 12px; gap: 5px; border-radius: 18px; }
+    html.deck .quality-badge { width: 32px; height: 32px; font-size: .58rem; }
+    html.deck .quality-card h3 { font-size: .82rem; line-height: 1.2; }
+    html.deck .quality-card p { font-size: .66rem; line-height: 1.32; }
+    html.deck .checklist { gap: 4px; }
+    html.deck .checklist li { padding: 5px 9px; font-size: .68rem; }
+
+    html.deck .start-layout { gap: 8px; margin-bottom: 8px; }
+    html.deck .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    html.deck .step { gap: 7px; padding: 8px 9px; border-radius: 14px; }
+    html.deck .step-num { width: 24px; height: 24px; font-size: .62rem; }
+    html.deck .step h3 { font-size: .78rem; }
+    html.deck .step p { font-size: .64rem; line-height: 1.28; }
+    html.deck .qr-card { grid-template-columns: 64px 1fr; column-gap: 10px; row-gap: 2px; padding: 10px 12px; border-radius: 18px; }
+    html.deck .qr-card img { width: 64px; height: 64px; padding: 5px; border-radius: 12px; }
+    html.deck .qr-card .kicker { font-size: .56rem; }
+    html.deck .qr-card h3 { font-size: .88rem; }
+    html.deck .qr-tags { font-size: .64rem; }
+    html.deck .qr-note { font-size: .58rem; }
+    html.deck .calc-card { gap: 10px; padding: 12px 14px; border-radius: 20px; }
+    html.deck .calc-copy h3 { font-size: 1.02rem; }
+    html.deck .calc-copy p { font-size: .7rem; line-height: 1.35; }
+    html.deck .calc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+    html.deck .calc-form label { font-size: .64rem; gap: 3px; }
+    html.deck .calc-form input,
+    html.deck .calc-form select { padding: 8px 10px; font-size: .78rem; border-radius: 10px; }
+    html.deck .calc-form .btn {
+        grid-column: auto;
+        align-self: end;
+        justify-self: stretch;
+        width: 100%;
+        padding: 9px 8px;
+        font-size: .74rem;
+        white-space: nowrap;
+    }
+    html.deck .calc-result { margin-top: 6px; padding: 8px 10px; font-size: .74rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

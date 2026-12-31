@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
     <header class="site-header">
@@ -1550,6 +1550,15 @@
         </div>
     </footer>
 
-    <script src="script.js?v=4"></script>
+    <nav class="deck-nav" id="deck-nav" aria-label="Навигация по слайдам">
+        <div class="deck-dots" id="deck-dots"></div>
+        <div class="deck-controls">
+            <span class="deck-counter" id="deck-counter" aria-live="polite">01 / 12</span>
+            <button class="deck-btn" id="deck-prev" type="button" aria-label="Предыдущий слайд">↑</button>
+            <button class="deck-btn" id="deck-next" type="button" aria-label="Следующий слайд">↓</button>
+        </div>
+    </nav>
+
+    <script src="script.js?v=5"></script>
 </body>
 </html>
